@@ -1,0 +1,27 @@
+// kv-int协议
+// 消息id 1801- 1900
+
+import "common.proto";
+
+// kv信息
+message kvint_bag
+{
+    required uint32 uid = 1;
+    repeated kvint_info kvdata = 2;
+}
+
+// kv背包变更通知
+// @id=1801
+message kvint_changed_notify
+{
+    required uint32 uid = 1;
+    repeated kvint_info kvdata = 2;
+}
+
+// kv强制同步通知
+// @id=1802
+message kvint_sync_notify
+{
+    required uint32 uid = 1;
+    repeated kvint_info kvdata = 2;
+}

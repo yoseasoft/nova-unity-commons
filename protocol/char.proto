@@ -1,0 +1,52 @@
+// 角色信息相关
+// 消息id 3201- 3300
+import "common.proto";
+
+// 发送头像更换协议
+// @id=3201
+message profile_photo_change_req
+{
+    required uint32 id = 1;    // 头像id
+}
+
+// 发送头像更换回复
+// @id=3202
+message profile_photo_change_resp
+{
+    required uint32 code = 1;
+}
+
+// 头像变更通知
+// @id=3203
+message profile_photo_change_notify
+{
+    optional profile_photo_info profile_photo = 1;
+}
+
+// 修改昵称
+// @id=3204
+message player_name_modify_req
+{
+    required string name = 1;   //昵称
+}
+
+// @id=3205
+message player_name_modify_resp
+{
+    required uint32 code = 1;
+    required string name = 2;
+}
+
+// 修改签名
+// @id=3206
+message player_signature_modify_req
+{
+    required string signature = 1; // 签名
+}
+
+// @id=3207
+message player_signature_modify_resp
+{
+    required uint32 code = 1;
+    required string signature = 2;
+}

@@ -1,0 +1,17 @@
+// 消息id 301- 400 为技能相关
+import "battle_common.proto";
+
+// 技能同步通知 全量
+// @id=301
+message skill_info_sync_notify
+{
+    repeated skill_info skills = 1;
+}
+
+// 技能替换通知
+// @id=302
+message skill_info_exchange_notify
+{
+    required skill_info old_skill = 1;  // 老技能
+    required skill_info new_skill = 2;  // 新技能
+}

@@ -1,0 +1,20 @@
+// 客户端单独场景相关协议
+// 消息id 1401- 1500
+import "common.proto";
+
+// 单机场景英雄信息
+message single_scene_hero_info
+{
+    required uint32 id = 1;                             // 英雄id
+    required uint32 hp = 2;                             // 英雄血量说
+    repeated develop_skill develop_skills = 3;         //养成的首技能列表
+}
+
+// 战场进入通知
+// @id=1401
+message single_scene_enter_notify
+{
+    required uint32 map_id = 1;             // 地图id
+    optional single_scene_hero_info hero = 2;      // 英雄相关信息
+}
+

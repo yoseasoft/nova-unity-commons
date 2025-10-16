@@ -1,0 +1,121 @@
+import "common.proto";
+
+// 属性
+message attribute_info
+{
+    required uint32 class_id = 1;
+    optional uint32 value = 2;
+}
+
+// 战斗地图信息
+message map_info
+{
+    required uint64 uid = 1;
+    required uint32 class_id = 2;
+    optional uint32 level_id = 3; // 关卡id
+}
+
+message skill_info
+{
+    required uint32 class_id = 1;
+    required uint32 level = 2;
+}
+
+message actor_info
+{
+    required uint64 uid = 1;
+    required uint32 class_id = 2;
+    required vector3 position = 3;
+    required vector3 rotation = 4;
+    required uint32 level = 5;
+    optional uint32 camp_id = 6;
+    optional uint32 team_id = 7;
+    optional uint32 group_id = 8;
+    optional uint64 control_id = 9; // 控制人
+    repeated skill_info skills = 10;
+    optional uint32 hp = 11;
+    optional uint64 parent_uid = 12; // 召唤者
+    optional uint32 parent_type = 13; // 召唤者类型
+    optional uint32 bord_skill_index = 14; // 出生技能索引
+}
+
+message npc_actor_info
+{
+    required uint64 uid = 1;
+    required uint32 class_id = 2;
+    required uint32 group_id = 3;
+    required vector3 position = 4;
+    required vector3 rotation = 5;
+    optional uint32 camp_id = 6;
+}
+
+// 英雄外观信息
+message hero_look_info
+{
+    required uint32 skin = 1; // 皮肤id
+}
+
+// 战斗玩家信息
+message fight_hero_info
+{
+    optional actor_info actor = 1;
+    repeated uint32 mantras = 2; // 生效咒印
+    repeated attribute_info attributes = 3; // 英雄属性
+    optional uint32 maxhp = 4; // 最大血量
+    required string name = 5; // 名字
+    optional string state_data = 6; // 状态数据
+    optional uint32 born_id = 7; // 出生点
+    required uint64 min_obj_id = 8; // 创建对象起始id
+    required uint64 max_obj_id = 9; // 创建对象截止id
+    optional hero_look_info look_info = 10; // 外观数据
+    optional uint32 talent_id = 11; // 天赋id  0-使用原天赋
+    repeated uint32 effect_ids = 12; // 效果id  0-无附加效果
+    optional int32  hp_offset = 13; // 血量补偿值
+    repeated uint32 lock_skills = 14;   // 锁定技能
+    repeated uint32 unlock_skills = 15; // 解锁技能
+}
+
+// 战斗怪物信息
+message fight_monster_info
+{
+    optional actor_info actor = 1;
+    repeated uint32 delay     = 2; // 延迟时间列表
+}
+
+// 简短战斗怪物
+message brief_fight_monster_info
+{
+    required uint32 class_id = 1;
+    required uint32 level = 2;
+}
+
+message command_info
+{
+    required uint32 code = 1;
+    required uint32 engine_id = 2;
+    required uint32 ticktock = 3;
+    required uint32 sequence_id = 4;
+    required uint32 object_id = 5;
+    required uint32 object_type = 6;
+    required uint32 skill_id = 7;
+    required uint32 interrupted_type = 8;
+    optional vector3 position = 9;
+    optional vector3 rotation = 10;
+    optional vector3 scale = 11;
+    required uint32 duration = 12;
+    required string attributes = 13;
+}
+
+// 实体信息
+message entity_info
+{
+    required uint64 uid = 1;
+    required uint32 type = 2;
+}
+
+// 玩法增加buff/其他
+message play_effect_info
+{
+    required uint32 effect_type = 1; // 系统效果类型
+    required uint32 effect_id = 2;   // 系统效果id
+}

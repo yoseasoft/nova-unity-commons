@@ -1,0 +1,252 @@
+// 战斗引擎协议
+// 消息id 201- 300 
+import "common.proto";
+import "battle_common.proto";
+
+// @id=201
+message battle_ready_req
+{
+}
+
+// @id=202
+message battle_ready_resp
+{
+}
+
+// @id=203
+message battle_status_notify
+{
+    required uint32 status = 1; // 战场状态 见状态定义
+    optional uint32 time = 2; // 状态倒计时
+}
+
+// @id=204
+message exit_battle_req
+{
+}
+
+// @id=205
+message exit_battle_resp
+{
+}
+
+// 战场进入通知
+// @id=206
+message battle_enter_notify
+{
+    required map_info map = 1;
+}
+
+// 发送同步指令
+// @id=207
+message sync_command_req
+{
+    repeated command_info command_list = 1;
+}
+
+// 发送同步指令返回
+// @id=208
+message sync_command_resp
+{
+    
+}
+
+// 同步指令通知
+// @id=209
+message sync_command_notify
+{
+    repeated command_info command_list = 1;
+}
+
+// @id=210
+message object_spawn_notify
+{
+    repeated fight_monster_info monsters = 1;
+    repeated trophy_info trophies = 2;
+}
+
+
+// 战斗时间通知
+// @id=211
+message battle_time_notify
+{
+    optional uint32 start_timestamp = 1;
+    optional uint32 frame_timestamp = 2;
+    required bool   running = 3;
+}
+
+// 复活请求
+// @id=212
+message battle_revive_req
+{
+    required uint32 id = 1;
+}
+
+// @id=213
+message battle_revive_resp
+{
+    required uint32 id = 1;
+    required uint32 code = 2;
+}
+
+// 战斗角色进入通知
+// @id=214
+message battle_entity_enter_notify
+{
+    repeated fight_hero_info heros = 1;
+}
+
+// 实体离开通知 type- 英雄 怪物 战利品
+// @id=215
+message battle_entity_exit_notify
+{
+    repeated entity_info entities = 1;
+}
+
+// 暂停请求
+// @id=221
+message battle_pause_req
+{
+}
+
+// 恢复战斗请求
+// @id=222
+message battle_revert_req
+{
+}
+
+// 战斗同步通知
+// @id=225
+message battle_sync_notify
+{
+    required map_info map = 1;
+    repeated fight_hero_info heros = 2;
+    repeated fight_monster_info monsters = 3;
+    optional uint32 start_timestamp = 4;
+    optional uint32 frame_timestamp = 5;
+    optional bool   running = 6;
+}
+
+// 战斗时间请求
+// @id=226
+message battle_time_req
+{
+}
+
+// 战斗时间通知
+// @id=227
+message battle_time_resp
+{
+    optional uint32 start_timestamp = 1;
+    optional uint32 frame_timestamp = 2;
+    required bool   running         = 3;
+}
+
+// 战斗属性通知 最终属性
+// @id=228
+message battle_attribute_sync_notify
+{
+    required uint64 uid = 1; // 角色id
+    repeated attribute_info attributes = 3; // 英雄属性
+}
+
+// 拾取战利品
+// @id=229
+message battle_pickup_trophy_req
+{
+    repeated uint32 trophy_id_list = 1;
+}
+
+// 战斗系统效果同步
+// @id=230
+message battle_system_effect_notify
+{
+    required uint64 uid = 1; // 角色id
+    repeated uint32 mantras = 2; // 生效咒印
+    repeated attribute_info attrs = 3; // 英雄属性
+}
+
+// 请求拾取战利品标记拥有
+// @id=231
+message battle_pickup_trophy_tick_req
+{
+    repeated uint32 trophy_id_list = 1;
+}
+
+// 拾取战利品标记拥有通知
+// @id=232
+message battle_pickup_trophy_tick_notify
+{
+    required uint64 uid = 1;
+    repeated uint32 trophy_id_list = 2;
+}
+
+// 战斗英雄基础信息同步
+// @id=233
+message battle_hero_base_sync_notify
+{
+    required uint64 uid = 1; // 角色id
+    required uint32 hp  = 2; // 当前血量
+    required uint32 maxhp = 3; // 最大血量
+    optional int32  hp_offset = 4; // 血量补偿值
+}
+
+// 断线重连战斗同步通知
+// @id=234
+message reconnect_battle_sync_notify
+{
+    required map_info map = 1;
+    repeated fight_hero_info heros = 2;
+    repeated fight_monster_info monsters = 3;
+    optional uint32 start_timestamp = 4;
+    optional uint32 frame_timestamp = 5;
+    optional bool   running = 6;
+    repeated npc_actor_info npcs = 7;
+    repeated trophy_info trophies = 8;
+}
+
+// 断线重连战斗状态通知
+// @id=235
+message reconnect_battle_status_notify
+{
+    required uint32 status = 1; // 战场状态 见状态定义
+    optional uint32 time = 2; // 状态倒计时
+}
+
+// 玩法产生的buff/其他的通知
+// @id=236
+message battle_play_effect_notify
+{
+    repeated play_effect_info effect_info = 1;
+}
+
+// 战斗重连状态数据同步
+// @id=237
+message reconnect_battle_state_sync_notify
+{
+    required string engine_state_data = 1; // 引擎序列数据 json， 空字符串表示无
+}
+
+// NPC刷新通知
+// @id=238
+message npc_spawn_notify
+{
+    repeated npc_actor_info npc_list = 1;
+}
+
+// 战斗重连失败通知
+// @id=239
+message reconnect_battle_fail_notify
+{
+}
+
+// 战斗附加效果同步
+// @id=240
+message battle_attach_sync_notify
+{
+    required uint64 uid = 1; // 角色id
+    optional uint32 talent_id = 2; // 天赋id
+    repeated uint32 effect_ids = 3; // 效果id
+    repeated uint32 lock_skills = 4;   // 锁定技能
+    repeated uint32 unlock_skills = 5; // 解锁技能
+}

@@ -1,0 +1,41 @@
+// 背包相关协议
+// 消息id 901- 1000 为账号流程
+
+import "common.proto";
+
+// 背包数据
+message bag_info
+{
+    required uint32 uid = 1; 			// 标识 1：人物背包 2.临时背包
+    required uint32 num = 2; 			// 背包大小
+    repeated bag_slot slots = 3; 		// 背包格子
+}
+
+// 背包数据更改通知
+// @id=901
+message bag_changed_notify
+{
+    required uint32 uid = 1; 			// 标识 1：人物背包 2.临时背包
+    repeated bag_slot slots = 2;
+}
+
+// 背包数据下发
+// @id=902
+message bag_info_notify
+{
+    required bag_info bag = 1;  		//背包数据
+}
+
+// 使用背包物品
+// @id=903
+message use_item_req
+{
+    required uint32 bag_uid = 1;        		// 背包类型，1：人物背包、  2：临时背包
+    required net_slot_item_data item = 2;  		// 使用物品请求
+}
+
+// 整理背包
+// @id=904
+message bag_arrange_req
+{
+}

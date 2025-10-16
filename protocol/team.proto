@@ -1,0 +1,292 @@
+// 组队相关协议
+// 消息id 2101- 2200
+
+// 队伍英雄数据
+message team_hero_info
+{
+    required uint32 hero_id = 1;
+}
+
+// 队伍玩家信息
+message team_player_info
+{
+    required uint64 pid = 1; // 角色id
+    required string name = 2; // 名字
+    required team_hero_info hero = 3; // 出战英雄
+    required uint32 status = 4; // 状态
+}
+
+// 队伍信息
+message team_info
+{
+    required uint32 uid = 1; // 队伍id
+    required string name = 2; // 队伍名
+    required uint64 master_id = 3; // 队长id
+    required uint32 securit_opt = 4; // 安全选项
+    required uint32 num = 5; // 队伍人数
+    required uint32 maxnum = 6; // 队伍最大人数
+    required uint32 game_id = 7; // 玩法id
+    required uint32 status = 8; // 队伍状态
+    repeated team_player_info player_info_list = 9; // 队伍成员信息
+}
+
+// 查询队伍信息
+message search_team_info
+{
+    required uint32 uid = 1; // 队伍id
+    required string name = 2; // 队伍名称
+    required uint32 securit_opt = 3; // 安全选项
+    required uint32 num = 4; // 队伍人数
+    required uint32 maxnum = 5; // 队伍最大人数
+    required uint32 status = 6; // 队伍状态
+    required uint32 game_id = 7; // 玩法id
+}
+
+// 队伍创建
+// @id=2101
+message team_create_req
+{
+    required string name = 1; // 名称
+    required uint32 securit_opt = 2; // 安全选项
+    optional string password = 3; // 密码
+}
+
+// 队伍创建回复
+// @id=2102
+message team_create_resp
+{
+    required uint32 code = 1;
+    optional team_info team_info = 2;
+}
+
+// 查询队伍
+// @id=2103
+message team_search_req
+{
+    optional uint32 team_id = 1; // 队伍id
+    optional string team_name = 2; // 队伍名称
+}
+
+// 查询回复
+// @id=2104
+message team_search_resp
+{
+    required uint32 code = 1;
+    repeated search_team_info team_info_list = 2;
+    repeated team_player_info player_info_list = 3; // 队伍成员信息
+}
+
+// 组队英雄出战
+// @id=2105
+message team_hero_fight_req
+{
+    required uint32 hero_id = 1;
+}
+
+// 组队英雄出战回复
+// @id=2106
+message team_hero_fight_resp
+{
+    required uint32 code = 1;
+}
+
+// 队伍成员变化通知
+// @id=2107
+message team_member_changed_notify
+{
+    required uint32 operate = 1; // OPERATE_TYPE
+    optional team_player_info player_info = 2;
+    optional uint64 pid = 3;
+}
+
+// 队伍安全选项变更
+// @id=2108
+message team_opt_change_req
+{
+    required uint32 securit_opt = 1; // 安全选项
+    optional string password = 2; // 密码
+}
+
+// 变更回复
+// @id=2109
+message team_opt_change_resp
+{
+    required uint32 code = 1;
+}
+
+// 修改队伍名
+// @id=2110
+message team_name_change_req
+{
+    required string name = 1;
+}
+
+// 回复
+// @id=2111
+message team_name_change_resp
+{
+    required uint32 code = 1;
+}
+
+// 队伍信息变动通知
+// @id=2112
+message team_info_changed_notify
+{
+    required uint32 uid = 1; // 队伍id
+    required string name = 2; // 名字
+    required uint32 securit_opt = 3; // 安全选项
+    required uint32 status = 4; // 队伍状态
+    required uint64 master_id = 5; // 队长
+}
+
+// 离开队伍
+// @id=2113
+message team_leave_req
+{
+}
+
+// @id=2114
+message team_leave_resp
+{
+    required uint32 code = 1;
+}
+
+// 踢出成员
+// @id=2116
+message team_kick_out_req
+{
+    required uint64 pid = 1;
+}
+
+// @id=2117
+message team_kick_out_resp
+{
+    required uint32 code = 1;
+}
+
+// 转让队长
+// @id=2118
+message team_transfer_captain_req
+{
+    required uint64 pid = 1;
+}
+
+// @id=2119
+message team_transfer_captain_resp
+{
+    required uint32 code = 1;
+}
+
+// 准备
+// @id=2120
+message team_ready_req
+{
+}
+
+// @id=2121
+message team_ready_resp
+{
+    required uint32 code = 1;
+}
+
+// 出战
+// @id=2122
+message team_fight_req
+{
+}
+
+// @id=2123
+message team_fight_resp
+{
+    required uint32 code = 1;
+}
+
+// 加入队伍
+// @id=2124
+message team_join_req
+{
+    required uint32 team_id = 1;
+    optional string password = 2; // 密码
+}
+
+// @id=2125
+message team_join_resp
+{
+    required uint32 code = 1;
+}
+
+// 开始匹配请求
+// @id=2126
+message team_start_match_req
+{
+}
+
+// @id=2127
+message team_start_match_resp
+{
+    required uint32 code = 1;
+}
+
+// 取消匹配
+// @id=2128
+message team_stop_match_req
+{
+}
+
+// @id=2129
+message team_stop_match_resp
+{
+    required uint32 code = 1;
+}
+
+// 进入队伍系统
+// @id=2130
+message team_enter_req
+{
+    required uint32 game_id = 1;
+}
+
+// 退出队伍系统
+// @id=2131
+message team_exit_req
+{
+}
+
+// 队伍信息同步
+// @id=2132
+message team_info_sync_notify
+{
+    required team_info team_info = 1;
+}
+
+// 取消准备
+// @id=2133
+message team_stop_ready_req
+{
+}
+
+
+// 邀请加入队伍
+// @id=2134
+message team_invite_join_req
+{
+    required uint32 game_id = 1;
+    required uint32 team_id = 2;
+    required uint64 pid = 3; // 被邀请玩家id
+}
+
+// @id=2135
+message team_invite_join_resp
+{
+    required uint32 code = 1;
+}
+
+// 推送受邀消息
+// @id=2136
+message team_invite_notify
+{
+    required uint32 game_id = 1;
+    required uint64 pid = 2;  // 邀请方玩家id
+    required uint32 team_id = 3;
+    optional string password = 4; // 密码
+}

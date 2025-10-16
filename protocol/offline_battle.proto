@@ -1,0 +1,281 @@
+// 离线战斗协议
+// 消息id 1501- 1600
+import "common.proto";
+import "battle_common.proto";
+
+// 跳图
+// @id=1501
+message ob_battle_enter_notify
+{
+    required map_info map = 1;
+    required uint32 status = 2; //状态
+    required bool is_rollbacked = 3; // 是否回滚的
+}
+
+message blackboard_record_kv
+{
+    required uint32 key = 1;
+    required uint32 val = 2;
+}
+
+// 黑板数据
+message ob_blackboard_info
+{
+    repeated blackboard_record_kv group_mark_monster_die_num_record = 1; // 组标记计数的怪物死亡计数 怪物group_id, num
+    repeated blackboard_record_kv actived_region_record = 2; // 激活区域 trig_type.RESULT_TYPE.BATTLE_EVENT_ON
+}
+
+// 获取战斗状态信息
+// @id=1502
+message ob_get_info_req
+{
+}
+
+// 获取战斗状态信息
+// @id=1503
+message ob_get_info_resp
+{
+    required map_info map = 1;
+    repeated fight_hero_info heros = 2;
+    repeated fight_monster_info monsters = 3;
+    repeated ob_trophy_info trophies = 4;
+    required uint32 status = 5; // BATTLE_STATUS
+    repeated npc_actor_info npc_list = 6;
+    required uint32 difficult_level = 7;
+    required uint32 role_in_scene_time = 8; // 角色在场景中的时长（毫秒）
+    repeated uint32 trigger_id_list = 9; // 已触发触发器
+    required ob_blackboard_info blackboard = 10;
+}
+
+// 获取回滚信息
+// @id=1516
+message ob_get_rollback_req
+{
+}
+
+// 回滚信息
+// @id=1517
+message ob_get_rollback_resp
+{
+    required uint32 status = 1; // 服务器当前状态
+    required bool is_win = 2; // 是否胜利  状态 BATTLE_END 生效
+}
+
+// 离线属性信息
+message ob_attribute_info
+{
+    required uint32 id = 1;
+    required double  val = 2;
+}
+
+// 离线指令信息
+message ob_command_info
+{
+    required uint32 object_id = 1;
+    required uint32 object_type = 2;
+    required uint32 func_type = 3;
+    repeated ob_attribute_info attributes = 4;
+}
+
+// 同步离线指令
+// @id=1504
+message ob_sync_command_req
+{
+    repeated ob_command_info command_list = 1;
+}
+
+// 同步离线指令处理失败
+// @id=1510
+message ob_sync_command_err_notify
+{
+    required ob_command_info command_list = 1;
+}
+
+// 启动战斗
+// @id=1505
+message ob_start_req
+{
+}
+
+// 启动战斗
+// @id=1506
+message ob_start_resp
+{
+}
+
+// 上传触发器信息
+// @id=1507
+message ob_upload_trigger_req
+{
+    required uint32 trigger_id = 1; // 刷怪触发器  区域触发器
+}
+
+// 对象出生
+// @id=1508
+message ob_object_spawn_notify
+{
+    repeated fight_monster_info monsters = 1;
+    repeated ob_trophy_info trophies = 2;
+}
+
+// 死亡实体信息 type- 英雄 怪物 战利品
+message entity_die_info
+{
+    required uint64 uid = 1;
+    required uint32 type = 2;
+    repeated ob_attribute_info attributes = 3;
+}
+
+// 怪物死亡
+// @id=1509
+message ob_battle_entity_exit_notify
+{
+    repeated entity_die_info entities = 1;
+}
+
+// 离线战斗复活通知
+// @id=1511
+message ob_revive_notify
+{
+    required uint64 uid = 1;
+    required uint64 type = 2;
+    required uint32 hp   = 3;
+}
+
+// 拾取战利品
+// @id=1512
+message ob_pickup_trophy_req
+{
+    repeated uint32 trophy_id_list = 1;
+}
+
+// 使用血瓶道具
+// @id=1513
+message ob_use_potion_notify
+{
+    required uint32 recover = 1;        // 直接恢复血
+    required uint32 percent = 2;        // 恢复百分比
+}
+
+// 血量变化上报(正常是恢复血量才上传)
+// @id=1514
+message ob_hp_change_req
+{
+    required uint32 recover = 1;        // 恢复血
+}
+
+// 点击血池npc
+// @id=1515
+message ob_blood_pool_req
+{
+    required uint32 uid = 1;        // 唯一uid
+}
+
+// 战斗英雄基础信息同步
+// @id=1518
+message ob_battle_hero_base_sync_notify
+{
+    required uint64 uid = 1; // 角色id
+    required uint32 hp  = 2; // 当前血量
+    required uint32 maxhp = 3; // 最大血量
+    optional int32  hp_offset = 4; // 血量补偿值
+}
+
+// 战斗多变物品变化同步
+// @id=1519
+message ob_varied_changed_notify
+{
+    repeated varied_item_info items = 1; // 多变物品
+}
+
+// 战斗多变物品真实使用
+// @id=1520
+message ob_varied_upload_req
+{
+    required uint32 varied_id = 1;  // 生效的多变物品id
+}
+
+// 结算掉落物全部被拾取通知
+// @id=1522
+message ob_settle_trophy_all_pickuped_notify
+{
+}
+
+// 通知怪物死亡变化
+// @id=1523
+message ob_monster_death_notify
+{
+    required uint32 group_id = 1;
+    required uint32 class_id = 2;
+}
+
+// 怪物死亡基本数据
+message ob_monster_die_info
+{
+    required uint32 id = 1; // 怪物id/组id
+    required uint32 num = 2; // 数量
+}
+
+// 获取怪物死亡信息
+// @id=1524
+message ob_get_monster_die_info_req
+{
+}
+
+// 怪物死亡信息返回
+// @id=1525
+message ob_get_monster_die_info_resp
+{
+    repeated ob_monster_die_info monster_list = 1;
+    repeated ob_monster_die_info group_list = 2;
+}
+
+// 结算事件开启请求
+// @id=1526
+message ob_settle_event_on_req
+{
+    required uint32 target_id = 1; // 事件id
+}
+
+// 场景刷NPC
+// @id=1527
+message ob_npc_spawn_notify
+{
+    repeated npc_actor_info npc_list = 1;
+}
+
+// 破坏场景障碍物
+// @id=1528
+message ob_destroy_obstacle_req
+{
+    required uint32 obstacle_id = 1; //障碍物在地形图里的ID
+}
+
+// 场景怪物死亡刷新怪物
+// @id=1529
+message ob_monster_death_refresh_notify
+{
+    repeated fight_monster_info monsters = 1;
+    required uint64 death_monster_id = 2; // 死亡怪物object_id
+}
+
+// 暂停请求
+// @id=1530
+message ob_battle_pause_req
+{
+}
+
+// 恢复战斗请求
+// @id=1531
+message ob_battle_revert_req
+{
+}
+
+// 悬崖造成的伤害通知
+// @id=1532
+message ob_monster_terrain_damage_notify
+{
+    required uint32 target_id = 1;
+    required uint32 target_type = 2;
+    required uint32 terrain_path_index = 3;
+}

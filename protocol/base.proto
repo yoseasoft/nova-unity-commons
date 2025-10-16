@@ -1,0 +1,82 @@
+// 消息头
+message NetHeader
+{
+    required uint32 type = 1; // 消息id
+    optional uint32 ud = 2; // 自定义数据
+}
+
+// 协议内容
+message NetMessage
+{
+    required uint32 code = 1; // 错误码
+    required uint32 proto = 2; // 协议名称
+    optional bytes payload = 3; // 装置数据
+}
+
+// 消息错误
+// @id=1
+message message_error_notify
+{
+    required string cmd = 1;
+    required uint32 error_code = 2;
+}
+
+// @id=2
+message ping_req
+{
+    optional string str = 1; // 数据
+}
+
+// ping回复 sec_time + milli_time = 最终时间
+// @id=3
+message ping_resp
+{
+    optional string str = 1; // 回传
+    required uint32 sec_time = 2; // 秒值
+    optional uint32 milli_time = 3; // 毫秒值
+}
+
+// 握手
+// @id=4
+message handshake_req
+{
+    required string token = 1;
+}
+
+// @id=5
+message handshake_resp
+{
+    required uint32 code = 1;
+}
+
+// 服务端主动踢下线前发送此协议
+// @id=6
+message kick_notify
+{
+    required string reason = 1;
+}
+
+// 检查版本
+// @id=7
+message check_version_req
+{
+    required string cli_ver = 1;       // 客户端版本
+    required string logic_ver = 2;     // 逻辑版本
+    required string engine_ver = 3;    // 引擎版本
+}
+
+// 检查版本回复
+// @id=8
+message check_version_resp
+{
+    required uint32 code = 1; // 错误码
+    optional int32 time_zone = 2; // 时区值
+}
+
+// 异常通知
+// @id=9
+message exception_notify
+{
+    required uint32 reason_code = 1;
+}
+

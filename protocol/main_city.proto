@@ -1,0 +1,64 @@
+// 主城协议
+// 消息id 2301- 2400 
+import "common.proto";
+
+// 主城类地图信息
+message city_map_info
+{
+    required uint32 map_id = 1;
+    required vector3 position = 2;
+    required vector3 rotation = 3;
+}
+
+// 获取主城信息
+// @id=2301
+message get_main_city_info_req
+{
+
+}
+
+// 获取主城信息回复
+// @id=2302
+message get_main_city_info_resp
+{
+    repeated city_map_info map_info_list = 1;
+    required uint32 last_map_id = 2; // 最后地图id
+}
+
+// 进入主城
+// @id=2303
+message enter_main_city_req
+{
+    required city_map_info map_info = 1;
+    optional uint32 reason_id = 2;
+}
+
+// 获取主城信息回复
+// @id=2304
+message enter_main_city_resp
+{
+    required uint32 code = 1;
+    optional uint32 reason_id = 2;
+    optional city_map_info map_info = 3;
+}
+
+// 上传主城信息
+// @id=2305
+message upload_main_city_info_req
+{
+    required city_map_info map_info = 1;
+}
+
+// 退出主城
+// @id=2306
+message exit_main_city_req
+{
+    required city_map_info map_info = 1;
+}
+
+// 获取主城信息回复
+// @id=2307
+message exit_main_city_resp
+{
+    required uint32 code = 1;
+}

@@ -1,0 +1,27 @@
+// 子战斗协议
+// 消息id 4901- 5000
+
+// 子战斗信息通知
+// @id=4901
+message sub_battle_info_notify
+{
+    required uint32 uid = 1;             // 唯一ID, 服务器动态生成
+    required uint32 sub_battle_type = 2; // 子战斗类型
+    required uint32 class_id = 3;        // 子战斗表id
+}
+
+// 子战斗状态信息通知
+// @id=4902
+message sub_battle_status_notify
+{
+    required uint32 uid = 1;   // 子战斗id
+    required uint32 idx = 2;   // 战斗当前波数
+    required uint32 time = 3;  // 战斗剩余时间
+}
+
+// 子战斗退出通知
+// @id=4903
+message sub_battle_exit_notify
+{
+    required uint32 uid = 1;
+}

@@ -1,0 +1,149 @@
+message vector2 
+{
+    required float x = 1;
+    required float y = 2;    
+}
+
+message vector3
+{
+    required float x = 1;
+    required float y = 2;
+    required float z = 3;
+}
+
+// 整数vector3
+message int_vector3
+{
+    required int32 x = 1;
+    required int32 y = 2;
+    required int32 z = 3;
+}
+
+//通用键值对
+message my_pair
+{
+    required uint32 key = 1;        // key
+    required uint32 value = 2;      // value
+}
+
+//my_params 参数数组
+message my_params
+{
+    repeated uint32 params = 1;
+} 
+
+// 背包物品
+message bag_item
+{
+    required uint32 uid = 1; // 物品id
+    required uint32 num = 2; // 物品数量
+    optional bool bind = 3; // 绑定标识
+    optional uint32 varied_id = 4; // 多变id
+    optional uint32 source_id = 5; // 来源标识
+}
+
+// 背包格子
+message bag_slot
+{
+    required uint32 uid = 1; // 标识- 格子位置
+    optional bag_item attach = 2; // 装载物品
+}
+
+
+// 网络格子物品数据
+message net_slot_item_data
+{
+    required uint32 uid = 1; // 物品id
+    required uint32 slot = 2; // 物品格子
+    required uint32 num  = 3; // 物品数量
+}
+
+// 离线掉落信息
+message ob_trophy_info
+{
+    required uint64 uid = 1;
+    required uint32 item_id = 2;
+    required uint32 num = 3;
+    repeated uint32 attr = 4;           //额外属性
+    optional uint64 src_uid = 5;        // 源id
+    optional uint32 src_type = 6;       // 来源类型 TROPHY_SRC_TYPE
+}
+
+// 掉落信息
+message trophy_info
+{
+    required uint64 uid = 1;
+    required uint32 item_id = 2;
+    required uint32 num = 3;
+    repeated uint32 attr = 4;           //额外属性
+    optional int_vector3 position = 5;  //掉落物来源坐标
+    optional uint64 src_uid = 6;        // 源id
+    optional uint32 src_type = 7;       // 来源类型 TROPHY_SRC_TYPE
+    optional uint64 owner_id = 8;       // 掉落物归属者uid
+}
+
+// develop_skill
+message develop_skill
+{
+    required uint32 id = 1;         //技能id
+    required uint32 lv = 2;         //技能等级
+}
+
+// 货币信息
+message currency_info
+{
+    required uint32 id = 1; // 货币id
+    required uint32 val = 2; // 货币值
+}
+
+// 键数据
+message kvint_info
+{
+    required uint32 id = 1; // key
+    required uint32 val = 2; // 值
+}
+
+// 多变附属数据
+message varied_attach_info
+{
+    repeated uint32 params = 1;                 // 参数列表，根据具体业务进行处理
+    repeated my_params params_list = 2;            // 参数数组列表，根据具体业务进行处理
+    optional uint32 flag_param = 3;             // 标识参数
+}
+
+// 多变物品信息
+message varied_item_info
+{
+    required uint32 uid = 1; // 唯一id
+    required uint32 varied_type = 2; // 多变类型 0- 标识清除 *- 其他代表多变类型
+    optional varied_attach_info attach = 3; // 附加数据
+}
+
+// 多变使用参数
+message varied_use_params
+{
+    repeated uint32 params = 1;                  //使用参数，具体使用看业务需求
+    optional uint32 flag_param =2;               // 标识参数
+}
+
+// 头像列表
+message profile_photo_list
+{
+    required uint32 id = 1; // 头像id
+    required uint32 state = 2; // 使用状态
+}
+
+// 头像数据
+message profile_photo_info
+{
+    required uint32 update_photo_times = 1; // 修改次数
+    required uint32 last_update_time = 2; // 修改时间戳
+    repeated profile_photo_list list = 3;
+}
+
+// 物品信息
+message item_info
+{
+    required uint32 item_id = 1; // 物品id
+    required uint32 num     = 2; // 物品数量
+}

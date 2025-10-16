@@ -1,0 +1,18 @@
+
+// 单机版登录用户
+// @id=10001
+message standalone_login_user_req
+{
+    required uint64 uid = 1;
+    required string str_account = 2;   // 账号字符串
+    required uint32 save_version = 3;
+}
+
+// 单机版登录用户回复
+//  @id=10002
+message standalone_login_user_resp
+{
+    required uint64 uid = 1;
+    required string str_account = 2;
+    required uint32 code = 3;
+}

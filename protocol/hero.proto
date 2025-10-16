@@ -1,0 +1,84 @@
+// 消息id 401- 500 为英雄相关
+
+message grow_hero_skin_info
+{
+    required uint32 id = 1;
+    required uint32 status = 2;
+}
+
+//英雄信息结构
+message grow_hero_info
+{
+    required uint32 id = 1; // 英雄id
+    required uint32 level = 2; // 等级
+    required uint32 status = 3; // 状态信息 COMM_STATUS_TYPE
+    repeated grow_hero_skin_info skin_list = 4; // 已解锁皮肤列表
+    required uint32 skin = 5;  // 正在穿戴的皮肤
+}
+
+//英雄包信息结构
+message grow_hero_list
+{
+    repeated grow_hero_info hero_list = 1; // 英雄列表
+}
+
+// 解锁英雄信息
+// @id=403
+message hero_unlock_req
+{
+    required uint32 id = 1;  // 英雄id
+    optional uint32 item_cost_index = 2;  //当英雄解锁类型为2时，此项为hero_ui表的unlock_item_cost表项的索引，否则缺省
+}
+
+// 发送所有英雄信息
+// @id=405
+message hero_info_change_notify
+{
+    optional grow_hero_info hero = 1; // 英雄
+}
+
+// 英雄皮肤解锁
+// @id=406
+message hero_skin_unlock_req
+{
+    required uint32 id = 1; // 英雄id
+    required uint32 skin_id = 2; // 皮肤id
+}
+
+// 英雄皮肤解锁回复
+// @id=407
+message hero_skin_unlock_resp
+{
+    required uint32 id = 1; // 英雄id
+    required grow_hero_skin_info skin = 2; // 皮肤数据
+}
+
+// 英雄出战请求
+// @id=408
+message hero_fight_req
+{
+    required uint32 id = 1; // 英雄id
+}
+
+// 英雄出战请求
+// @id=409
+message hero_fight_resp
+{
+    required uint32 id = 1; // 当前出战英雄id
+}
+
+// 英雄皮肤穿戴请求
+// @id=410
+message hero_skin_wear_req
+{
+    required uint32 id = 1; // 更换皮肤的英雄id
+    required uint32 skin_id = 2; // 尝试穿戴的皮肤id
+}
+
+// 英雄皮肤穿戴回复
+// @id=411
+message hero_skin_wear_resp
+{
+    required uint32 id = 1; // 更换皮肤的英雄id
+    required uint32 skin_id = 2; // 穿戴的皮肤id
+}
